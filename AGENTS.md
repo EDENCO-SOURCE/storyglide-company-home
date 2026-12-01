@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site copy lives in `src/lib/content-defaults.ts`; the CMS (`/admin`) stores per-section overrides in `public.site_content` (key = top-level section). Read content via `useContent()` so CMS edits apply everywhere.
+- CMS writes go through the browser client; RLS limits writes to `has_role(uid,'admin')`. First signed-up account becomes admin via trigger.
+- Stock photos are hot-linked from Unsplash (`src/lib/images.ts`), never stored in the project, per the owner's request.
+- Design: sharp corners everywhere (`--radius: 0`), no gradients, Fraunces + Manrope, ink/ivory/saffron tokens.
+- Animations are React Bits-style components in `src/components/reactbits/` built on `motion`; they respect reduced motion.
+- Every public page sets head() via `pageHead()` and JSON-LD where relevant; keep `public/sitemap.xml` and `public/llms.txt` in sync when adding pages.

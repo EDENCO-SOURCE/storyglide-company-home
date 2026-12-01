@@ -1,0 +1,18 @@
+# JaySur Cognitive Management Ltd
+
+> One-stop Human Resource consulting company in Nairobi, Kenya, registered under the Companies Act, 2015. Slogan: "Right Talent Shaping Organisation Future". Vision: to be the leading HR consulting partner in East Africa.
+
+## Services
+- [Recruitment](/services/recruitment): local and expatriate hiring at all levels
+- [Payroll Management](/services/payroll-management)
+- [Expatriate & Immigration](/services/expatriate-management): Kenyan work permits, visas, passes, relocation support
+- [Benefits & Remuneration](/services/benefits-remuneration)
+- [HR Documentation & Filing](/services/hr-documentation)
+- [Training & Skills Development](/services/training-development)
+- [Regulatory Compliance](/services/regulatory-compliance): Employment Act audits
+- [Performance Management](/services/performance-management)
+- [HR Audits](/services/hr-audits)
+- [Labour Relations & Mediation](/services/labour-relations-mediation)
+
+## Company
+- [About](/about) · [Team](/team) · [Clients](/clients) · [FAQ](/faq) · [Contact](/contact)

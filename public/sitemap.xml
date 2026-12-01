@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc></url>
+  <url><loc>/about</loc></url>
+  <url><loc>/team</loc></url>
+  <url><loc>/clients</loc></url>
+  <url><loc>/services</loc></url>
+  <url><loc>/faq</loc></url>
+  <url><loc>/contact</loc></url>
+  <url><loc>/services/recruitment</loc></url>
+  <url><loc>/services/payroll-management</loc></url>
+  <url><loc>/services/expatriate-management</loc></url>
+  <url><loc>/services/benefits-remuneration</loc></url>
+  <url><loc>/services/hr-documentation</loc></url>
+  <url><loc>/services/training-development</loc></url>
+  <url><loc>/services/regulatory-compliance</loc></url>
+  <url><loc>/services/performance-management</loc></url>
+  <url><loc>/services/hr-audits</loc></url>
+  <url><loc>/services/labour-relations-mediation</loc></url>
+</urlset>

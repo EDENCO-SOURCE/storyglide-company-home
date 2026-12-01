@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -12,6 +13,14 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header } from "@/components/site/Header";
+import { Footer } from "@/components/site/Footer";
+import { Toaster } from "@/components/ui/sonner";
+import { contentQueryOptions } from "@/lib/content";
+import { defaultContent } from "@/lib/content-defaults";
+import { jsonLd } from "@/lib/seo";
+
+const d = defaultContent.site;
 
 function NotFoundComponent() {
   return (
@@ -74,28 +83,48 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(contentQueryOptions),
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: `${d.name} — HR Consulting in Kenya` },
+      { name: "description", content: d.description },
+      { name: "author", content: d.name },
+      { property: "og:title", content: `${d.name} — HR Consulting in Kenya` },
+      { property: "og:description", content: d.description },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: d.name },
+      { property: "og:locale", content: "en_KE" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
+      { name: "geo.region", content: "KE-110" },
+      { name: "geo.placename", content: "Nairobi" },
+      { name: "theme-color", content: "#1b2235" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/favicon.png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "preconnect", href: "https://images.unsplash.com" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Manrope:wght@400..800&display=swap" },
+    ],
+    scripts: [
+      jsonLd({
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        name: d.name,
+        alternateName: "JaySur",
+        slogan: d.slogan,
+        description: d.description,
+        email: d.email,
+        telephone: d.phone,
+        address: { "@type": "PostalAddress", addressLocality: "Nairobi", addressCountry: "KE" },
+        areaServed: [{ "@type": "Country", name: "Kenya" }, { "@type": "Place", name: "East Africa" }],
+        knowsAbout: defaultContent.services.items.map((s) => s.title),
+        founder: { "@type": "Person", name: "Judith Irukan" },
+      }),
     ],
   }),
   shellComponent: RootShell,
@@ -123,8 +152,24 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteChrome>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </SiteChrome>
+      <Toaster />
     </QueryClientProvider>
+  );
+}
+
+function SiteChrome({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (st) => st.location.pathname });
+  if (path.startsWith("/admin") || path.startsWith("/auth")) return <>{children}</>;
+  return (
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-accent focus:p-3">Skip to content</a>
+      <Header />
+      <main id="main">{children}</main>
+      <Footer />
+    </>
   );
 }

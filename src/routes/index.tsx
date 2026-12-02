@@ -36,44 +36,46 @@ function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section ref={heroRef} className="relative">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-14 lg:grid-cols-12 lg:px-8 lg:pt-20">
-          <div className="lg:col-span-7">
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="eyebrow flex items-center gap-3 text-ember">
-              <span className="h-px w-10 bg-ember" /> {h.eyebrow}
+      {/* Hero — full-bleed background video (hot-linked from Pexels, never stored) */}
+      <section ref={heroRef} className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <motion.div style={{ y: imgY }} className="absolute inset-0 -z-10 scale-110">
+          {h.heroVideo && !reduce ? (
+            <video
+              key={h.heroVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+              poster={photoUrl(h.heroImage, 1920)}
+              aria-hidden="true"
+              className="h-full w-full object-cover"
+            >
+              <source src={h.heroVideo} type="video/mp4" />
+            </video>
+          ) : (
+            <img src={photoUrl(h.heroImage, 2560)} srcSet={photoSrcSet(h.heroImage)} sizes="100vw" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+          )}
+        </motion.div>
+        <div className="absolute inset-0 -z-10 bg-ink/70" />
+        <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 lg:px-8 lg:pb-28">
+          <div className="max-w-4xl">
+            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="eyebrow flex items-center gap-3 text-accent">
+              <span className="h-px w-10 bg-accent" /> {h.eyebrow}
             </motion.p>
             <BlurText as="h1" text={h.headline} delay={0.08} className="mt-8 text-[clamp(2.9rem,7vw,6.4rem)] leading-[0.98]" />
             <FadeContent delay={0.6}>
-              <p className="mt-10 max-w-xl text-lg leading-relaxed text-muted-foreground">{h.intro}</p>
+              <p className="mt-10 max-w-xl text-lg leading-relaxed text-ink-foreground/80">{h.intro}</p>
               <div className="mt-10 flex flex-wrap gap-3">
-                <Button asChild size="lg"><Link to="/contact">{h.primaryCta} <ArrowUpRight /></Link></Button>
-                <Button asChild size="lg" variant="outline"><Link to="/services">{h.secondaryCta}</Link></Button>
+                <Button asChild size="lg" className="bg-accent text-accent-foreground hover:bg-ink-foreground hover:text-ink"><Link to="/contact">{h.primaryCta} <ArrowUpRight /></Link></Button>
+                <Button asChild size="lg" variant="outline" className="border-ink-foreground/60 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink"><Link to="/services">{h.secondaryCta}</Link></Button>
               </div>
             </FadeContent>
           </div>
-          <div className="relative lg:col-span-5">
-            <motion.div
-              initial={reduce ? false : { clipPath: "inset(100% 0 0 0)" }}
-              animate={{ clipPath: "inset(0% 0 0 0)" }}
-              transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
-              className="relative aspect-[4/5] overflow-hidden"
-            >
-              <motion.img
-                style={{ y: imgY, scale: 1.15 }}
-                src={photoUrl(h.heroImage, 2560)}
-                srcSet={photoSrcSet(h.heroImage)}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                alt="HR consultants meeting with a client team"
-                fetchPriority="high"
-                className="h-full w-full object-cover"
-              />
-            </motion.div>
-            <div className="absolute -bottom-6 -left-6 hidden max-w-[16rem] bg-ink p-6 text-ink-foreground md:block">
-              <p className="eyebrow text-accent">Our slogan</p>
-              <p className="mt-3 font-display text-xl leading-snug">{c.site.slogan}</p>
-            </div>
-          </div>
+          <FadeContent delay={0.9} className="mt-14 hidden self-end border-l-2 border-accent pl-6 md:block">
+            <p className="eyebrow text-accent">Our slogan</p>
+            <p className="mt-2 max-w-xs font-display text-xl leading-snug">{c.site.slogan}</p>
+          </FadeContent>
         </div>
       </section>
 

@@ -19,6 +19,7 @@ export const defaultContent = {
     intro:
       "We are a one-stop HR partner for employers in Kenya and across East Africa — recruiting the right people, keeping you compliant, and caring for the wellbeing of every employee.",
     heroImage: "1600880292203-757bb62b4baf",
+    heroVideo: "https://videos.pexels.com/video-files/4629794/4629794-uhd_2560_1440_25fps.mp4",
     primaryCta: "Book a consultation",
     secondaryCta: "Explore services",
     stats: [

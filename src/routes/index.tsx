@@ -9,7 +9,6 @@ import { FadeContent } from "@/components/reactbits/FadeContent";
 import { LogoLoop } from "@/components/reactbits/LogoLoop";
 import { ServiceCarousel } from "@/components/reactbits/Carousel";
 import { CtaBand } from "@/components/site/CtaBand";
-import { StoryChapters } from "@/components/site/StoryChapters";
 import { useContent } from "@/lib/content";
 import { defaultContent } from "@/lib/content-defaults";
 import { clientLogos } from "@/lib/clients";
@@ -134,7 +133,21 @@ function Home() {
         </div>
       </section>
 
-      <StoryChapters items={c.services.items} />
+      {/* Statement — one quiet, confident line */}
+      <section className="border-b border-border">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-28 md:py-40 lg:grid-cols-12 lg:px-8">
+          <p className="eyebrow text-ember lg:col-span-3">Our belief</p>
+          <FadeContent className="lg:col-span-9">
+            <p className="font-display text-[clamp(2.2rem,5vw,4.6rem)] leading-[1.08]">
+              Strong organisations are not built on policies. They are built on <span className="italic text-ember">people</span> who are hired well, paid fairly and led with care.
+            </p>
+            <div className="mt-12 flex items-center gap-4">
+              <span className="h-px w-16 bg-foreground" />
+              <span className="eyebrow text-muted-foreground">JaySur Cognitive Management</span>
+            </div>
+          </FadeContent>
+        </div>
+      </section>
 
       {/* Process */}
       <section className="bg-ink py-28 text-ink-foreground">

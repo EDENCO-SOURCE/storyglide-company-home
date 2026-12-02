@@ -9,8 +9,7 @@ import { FadeContent } from "@/components/reactbits/FadeContent";
 import { LogoLoop } from "@/components/reactbits/LogoLoop";
 import { ServiceCarousel } from "@/components/reactbits/Carousel";
 import { CtaBand } from "@/components/site/CtaBand";
-import { ChallengeExplorer } from "@/components/site/ChallengeExplorer";
-import { ScrollReveal } from "@/components/reactbits/ScrollReveal";
+import { StoryChapters } from "@/components/site/StoryChapters";
 import { useContent } from "@/lib/content";
 import { defaultContent } from "@/lib/content-defaults";
 import { clientLogos } from "@/lib/clients";
@@ -97,14 +96,6 @@ function Home() {
         </dl>
       </section>
 
-      {/* Statement — words light up on scroll */}
-      <section className="bg-ink py-32 text-ink-foreground md:py-44">
-        <div className="mx-auto max-w-6xl px-5 lg:px-8">
-          <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" /> Our belief</p>
-          <ScrollReveal text="The impact we create reaches every corner of your organisation — but it always begins with one thing: people." className="mt-10 font-display text-[clamp(2.2rem,5.5vw,5rem)] leading-[1.05]" />
-        </div>
-      </section>
-
       {/* Manifesto */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-28 lg:grid-cols-12 lg:px-8">
         <FadeContent className="lg:col-span-5">
@@ -143,17 +134,7 @@ function Home() {
         </div>
       </section>
 
-      {/* How can we help — interactive challenge list */}
-      <section className="mx-auto max-w-7xl px-5 py-28 lg:px-8">
-        <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow text-ember">How can we help you?</p>
-            <BlurText text="Pick the challenge in front of you." className="mt-6 max-w-3xl text-4xl md:text-6xl" />
-          </div>
-          <p className="max-w-sm text-muted-foreground">Every engagement starts with a real problem. Choose yours and see how we solve it.</p>
-        </div>
-        <ChallengeExplorer items={c.services.items} />
-      </section>
+      <StoryChapters items={c.services.items} />
 
       {/* Process */}
       <section className="bg-ink py-28 text-ink-foreground">

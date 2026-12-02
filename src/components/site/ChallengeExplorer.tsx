@@ -44,7 +44,7 @@ export function ChallengeExplorer({ items }: { items: Item[] }) {
               loading="lazy"
               initial={reduce ? false : { opacity: 0, scale: 1.08 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={reduce ? undefined : { opacity: 0 }}
+              exit={{ opacity: reduce ? 1 : 0 }}
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-0 h-full w-full object-cover"
             />

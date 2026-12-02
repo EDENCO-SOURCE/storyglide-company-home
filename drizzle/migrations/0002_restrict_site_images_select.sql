@@ -1,0 +1,2 @@
+drop policy if exists "Anyone can view site images" on storage.objects;
+create policy "Admins view site images" on storage.objects for select to authenticated using (bucket_id = 'site-images' and public.has_role(auth.uid(), 'admin'));

@@ -37,3 +37,4 @@ use the editor.
 - Design: sharp corners everywhere (`--radius: 0`), no gradients, Fraunces + Manrope, ink/ivory/saffron tokens.
 - Animations are React Bits-style components in `src/components/reactbits/` built on `motion`; they respect reduced motion.
 - Every public page sets head() via `pageHead()` and JSON-LD where relevant; keep `public/sitemap.xml` and `public/llms.txt` in sync when adding pages.
+- CMS image uploads go to the private `site-images` storage bucket (public buckets are blocked by workspace policy); fields store a 10-year signed URL. Why: owner wanted upload instead of pasting links.

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ExternalLink, LogOut, Plus, Trash2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ExternalLink, LogOut, Plus, Trash2, Upload } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import logo from "@/assets/jaysur-logo.jpg.asset.json";
 import { Button } from "@/components/ui/button";
@@ -137,7 +137,7 @@ function Admin() {
                 <h1 className="text-3xl">{labels[tab]}</h1>
                 <Button onClick={save} disabled={saving || draft === null}>{saving ? "Saving…" : "Save & publish"}</Button>
               </div>
-              <p className="mb-6 text-sm text-muted-foreground">Images use an Unsplash photo id (for example 1522071820081-009f0129c71c) or any full image link.</p>
+              <p className="mb-6 text-sm text-muted-foreground">To change a picture, click "Upload image" and choose a file from your computer.</p>
               {draft !== null && <Field label="" value={draft} onChange={setDraft} root />}
             </section>
           )}
@@ -197,7 +197,31 @@ function Field({ label, value, onChange, root }: { label: string; value: unknown
       ) : (
         <input value={str} onChange={(e) => onChange(typeof value === "number" ? Number(e.target.value) : e.target.value)} className={cls} />
       )}
+      {isImage && <ImageUpload onUploaded={onChange} />}
       {isImage && str && <img src={photoUrl(str, 480)} alt="" className="mt-2 h-28 w-48 object-cover" />}
     </label>
+  );
+}
+
+function ImageUpload({ onUploaded }: { onUploaded: (url: string) => void }) {
+  const [busy, setBusy] = useState(false);
+  const ref = useRef<HTMLInputElement>(null);
+  async function handle(file: File) {
+    setBusy(true);
+    const ext = file.name.split(".").pop() ?? "jpg";
+    const path = `${crypto.randomUUID()}.${ext}`;
+    const up = await supabase.storage.from("site-images").upload(path, file, { contentType: file.type });
+    if (up.error) { setBusy(false); return void toast.error("Upload failed: " + up.error.message); }
+    const { data, error } = await supabase.storage.from("site-images").createSignedUrl(path, 60 * 60 * 24 * 365 * 10);
+    setBusy(false);
+    if (error || !data) return void toast.error("Upload failed.");
+    onUploaded(data.signedUrl);
+    toast.success("Image uploaded — click Save & publish to put it live.");
+  }
+  return (
+    <button type="button" onClick={(e) => { e.preventDefault(); ref.current?.click(); }} disabled={busy} className="mt-2 inline-flex cursor-pointer items-center gap-2 border border-input bg-background px-3 py-2 text-xs font-semibold uppercase tracking-wide hover:border-ember">
+      <Upload className="size-4" /> {busy ? "Uploading…" : "Upload image"}
+      <input ref={ref} type="file" accept="image/*" className="hidden" onClick={(e) => e.stopPropagation()} onChange={(e) => { const f = e.target.files?.[0]; if (f) void handle(f); e.target.value = ""; }} />
+    </button>
   );
 }

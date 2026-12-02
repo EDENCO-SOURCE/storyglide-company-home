@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -13,6 +13,8 @@ export function Header() {
   const [open, setOpen] = useState<string | null>(null);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const isHome = useRouterState({ select: (st) => st.location.pathname === "/" });
+  const overHero = isHome && !scrolled && !open;
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
@@ -40,10 +42,10 @@ export function Header() {
   ];
 
   return (
-    <header className={`sticky top-0 z-50 border-b transition-colors duration-500 ${scrolled ? "border-border bg-background/95 backdrop-blur" : "border-transparent bg-background"}`}>
+    <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b transition-colors duration-500 ${overHero ? "border-ink-foreground/15 bg-transparent text-ink-foreground" : scrolled ? "border-border bg-background/95 backdrop-blur" : "border-transparent bg-background"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         <Link to="/" className="shrink-0" aria-label={`${c.site.name} — home`}>
-          <img src={logo.url} alt={c.site.name} width={508} height={136} className="h-11 w-auto mix-blend-multiply" />
+          <img src={logo.url} alt={c.site.name} width={508} height={136} className={`h-11 w-auto transition-[filter] duration-500 ${overHero ? "brightness-0 invert" : "mix-blend-multiply"}`} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>
@@ -89,10 +91,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild className="hidden sm:inline-flex">
+          <Button asChild variant={overHero ? "accent" : "default"} className="hidden sm:inline-flex">
             <Link to="/contact">{c.home.primaryCta}</Link>
           </Button>
-          <button type="button" className="grid size-11 place-items-center border border-foreground lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)}>
+          <button type="button" className={`grid size-11 place-items-center border lg:hidden ${overHero ? "border-ink-foreground/60" : "border-foreground"}`} aria-label="Open menu" onClick={() => setMobile(true)}>
             <Menu className="size-5" />
           </button>
         </div>

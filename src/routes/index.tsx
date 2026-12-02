@@ -58,7 +58,7 @@ function Home() {
           )}
         </motion.div>
         <div className="absolute inset-0 -z-10 bg-ink/70" />
-        <div className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-7xl flex-col justify-end px-5 pb-20 pt-24 lg:px-8 lg:pb-28">
+        <div className="mx-auto flex min-h-svh max-w-7xl flex-col justify-end px-5 pb-20 pt-36 lg:px-8 lg:pb-28">
           <div className="max-w-4xl">
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="eyebrow flex items-center gap-3 text-accent">
               <span className="h-px w-10 bg-accent" /> {h.eyebrow}
@@ -130,6 +130,30 @@ function Home() {
             <Link to="/services" className="eyebrow inline-flex items-center gap-2 hover:text-ember">All services <ArrowDownRight className="size-4" /></Link>
           </div>
           <ServiceCarousel items={c.services.items} />
+        </div>
+      </section>
+
+      {/* Second hero — split image and statement */}
+      <section className="bg-secondary">
+        <div className="mx-auto grid max-w-7xl items-stretch lg:grid-cols-2">
+          <div className="relative min-h-[60svh] overflow-hidden lg:min-h-[85svh]">
+            <img src={photoUrl(c.about.image, 2560)} srcSet={photoSrcSet(c.about.image)} sizes="(min-width: 1024px) 50vw, 100vw" alt="JaySur consultants with a client team" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <div className="absolute bottom-0 left-0 bg-accent px-6 py-5 text-accent-foreground">
+              <p className="eyebrow">Registered in Kenya</p>
+              <p className="font-display text-2xl">Companies Act, 2015</p>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center px-5 py-20 lg:px-16">
+            <p className="eyebrow flex items-center gap-3 text-ember"><span className="h-px w-10 bg-ember" /> Your HR partner</p>
+            <BlurText as="h2" text={c.about.headline} className="mt-8 text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[1.02]" />
+            <FadeContent delay={0.3}>
+              <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">{c.about.vision}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button asChild size="lg"><Link to="/about">Discover JaySur <ArrowUpRight /></Link></Button>
+                <Button asChild size="lg" variant="outline"><Link to="/team">Meet the team</Link></Button>
+              </div>
+            </FadeContent>
+          </div>
         </div>
       </section>
 

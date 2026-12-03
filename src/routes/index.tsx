@@ -173,6 +173,25 @@ function Home() {
         </div>
       </section>
 
+      {/* Feature — full-bleed portrait with an ink panel (Korn Ferry-inspired) */}
+      <section className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img src={photoUrl(h.featureImage, 2560)} srcSet={photoSrcSet(h.featureImage)} sizes="100vw" alt="A JaySur consultant in thought" loading="lazy" className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[70%_center] lg:w-2/3" />
+        <div className="absolute inset-0 -z-10 bg-ink/75 lg:inset-y-0 lg:left-0 lg:right-auto lg:w-1/2 lg:bg-ink" />
+        <div className="mx-auto grid min-h-[80svh] max-w-7xl items-center px-5 py-24 lg:grid-cols-2 lg:px-8">
+          <div className="lg:pr-16">
+            <p className="eyebrow flex items-center gap-3 text-accent"><span className="h-px w-10 bg-accent" /> Our purpose</p>
+            <BlurText as="h2" text={h.featureTitle} className="mt-8 font-display text-[clamp(2.6rem,5.4vw,5.2rem)] uppercase leading-[0.95] text-accent" />
+            <FadeContent delay={0.2}>
+              <p className="mt-8 max-w-lg text-lg leading-relaxed text-ink-foreground/85">{h.featureText}</p>
+              <div className="mt-10 flex flex-wrap gap-3">
+                <Button asChild size="lg" className="bg-ink-foreground text-ink hover:bg-accent hover:text-accent-foreground"><Link to="/services">What we do <ArrowUpRight /></Link></Button>
+                <Button asChild size="lg" variant="outline" className="border-ink-foreground/60 bg-transparent text-ink-foreground hover:bg-ink-foreground hover:text-ink"><Link to="/team">Leadership team</Link></Button>
+              </div>
+            </FadeContent>
+          </div>
+        </div>
+      </section>
+
       {/* Process */}
       <section className="bg-ink py-28 text-ink-foreground">
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
@@ -189,6 +208,18 @@ function Home() {
               </FadeContent>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Image band — full-bleed photograph with one bold line */}
+      <section className="relative isolate flex min-h-[70svh] items-end overflow-hidden text-ink-foreground">
+        <img src={photoUrl(h.bandImage, 2560)} srcSet={photoSrcSet(h.bandImage)} sizes="100vw" alt="JaySur team members working together" loading="lazy" className="absolute inset-0 -z-10 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-ink/55" />
+        <div className="mx-auto w-full max-w-7xl px-5 pb-16 lg:px-8 lg:pb-24">
+          <FadeContent>
+            <p className="eyebrow text-accent">Nairobi · East Africa</p>
+            <p className="mt-6 max-w-4xl font-display text-[clamp(2.4rem,5.5vw,5rem)] leading-[1.02]">{h.bandTitle}</p>
+          </FadeContent>
         </div>
       </section>
 

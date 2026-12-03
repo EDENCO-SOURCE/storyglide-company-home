@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import logo from "@/assets/jaysur-logo.jpg.asset.json";
+import logo from "@/assets/jaysur-logo-transparent.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { useContent } from "@/lib/content";
 
@@ -45,7 +45,7 @@ export function Header() {
     <header className={`${isHome ? "fixed inset-x-0" : "sticky"} top-0 z-50 border-b transition-colors duration-500 ${overHero ? "border-ink-foreground/15 bg-transparent text-ink-foreground" : scrolled ? "border-border bg-background/95 backdrop-blur" : "border-transparent bg-background"}`}>
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
         <Link to="/" className="shrink-0" aria-label={`${c.site.name} — home`}>
-          <img src={logo.url} alt={c.site.name} width={508} height={136} className={`h-11 w-auto transition-[filter] duration-500 ${overHero ? "brightness-0 invert" : "mix-blend-multiply"}`} />
+          <img src={logo.url} alt={c.site.name} width={508} height={136} className={`h-11 w-auto transition-[filter] duration-500 ${overHero ? "brightness-0 invert" : ""}`} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex" onMouseLeave={() => setOpen(null)}>

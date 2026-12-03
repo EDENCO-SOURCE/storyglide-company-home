@@ -18,8 +18,8 @@ export const defaultContent = {
     headline: "Right talent, shaping the future of your organisation.",
     intro:
       "We are a one-stop HR partner for employers in Kenya and across East Africa — recruiting the right people, keeping you compliant, and caring for the wellbeing of every employee.",
-    heroImage: "1600880292203-757bb62b4baf",
-    heroVideo: "https://videos.pexels.com/video-files/4629794/4629794-uhd_2560_1440_25fps.mp4",
+    heroImage: "30677714",
+    heroVideo: "https://videos.pexels.com/video-files/9365158/9365158-hd_1920_1080_25fps.mp4",
     primaryCta: "Book a consultation",
     secondaryCta: "Explore services",
     stats: [
@@ -31,7 +31,7 @@ export const defaultContent = {
     manifestoTitle: "People are the strategy.",
     manifesto:
       "Productivity and mental wellness are not opposites. We design HR that lets organisations grow efficiently while employees feel supported, fairly paid and legally protected.",
-    manifestoImage: "1522071820081-009f0129c71c",
+    manifestoImage: "5466267",
     servicesTitle: "Ten disciplines. One accountable partner.",
     processTitle: "How an engagement works",
     process: [
@@ -40,6 +40,12 @@ export const defaultContent = {
       { title: "Design", text: "A tailored, cost-friendly plan — from a single hire to a full HR function." },
       { title: "Deliver", text: "Hands-on execution with clear reporting, then ongoing support." },
     ],
+    featureImage: "5466240",
+    featureTitle: "We're here to unlock it.",
+    featureText:
+      "Every organisation already holds its greatest asset: its people. We help you hire them well, pay them fairly, keep them protected and help them grow, so your business performs and your teams thrive.",
+    bandImage: "9301291",
+    bandTitle: "Built in Kenya. Trusted across East Africa.",
     ctaTitle: "Ready to build a stronger workforce?",
     ctaText: "Tell us where you are today. We will show you a practical route to where you want to be.",
   },
@@ -47,7 +53,7 @@ export const defaultContent = {
     headline: "A human-centred HR consultancy, registered in Kenya.",
     intro:
       "JaySur Cognitive Management Ltd is a one-stop shop Human Resource Management consulting company that enhances organisations' efficiency through tailored HR services that maximise employees' productivity while supporting their mental wellness. The company is registered in Kenya under the Companies Act, 2015.",
-    image: "1521737604893-d14cc237f11d",
+    image: "9301314",
     vision: "To be the leading Human Resource Consulting partner in East Africa.",
     mission:
       "We support employers by enhancing organisational efficiency and maximising employees' productivity through human resource training, recruitment, management, and tailored services to local and foreign employees.",
@@ -62,16 +68,16 @@ export const defaultContent = {
     headline: "Cost-friendly HR services, delivered with excellence.",
     intro: "From the first job advert to the final payslip — and every permit, policy and audit in between.",
     items: [
-      { slug: "recruitment", title: "Recruitment", summary: "Hiring expatriates and locals at every level.", body: "We support organisations that recruit human capital — both expatriates and locals at all levels. From role definition and sourcing to screening, interviews and onboarding, we help you find people who fit your culture and deliver results.", image: "1573497019940-1c28c88b4f3e" },
-      { slug: "payroll-management", title: "Payroll Management", summary: "Accurate, compliant payroll systems and computation.", body: "We identify your business needs and recommend improvements to payroll services and best practice, install payroll systems, and compute payments, deductions and tax information so your people are paid correctly and on time.", image: "1554224155-6726b3ff858f" },
-      { slug: "expatriate-management", title: "Expatriate & Immigration", summary: "Work permits, visas and relocation support in Kenya.", body: "We facilitate processing of work permits and visas and related support services — including airport pickup, hotel booking, and any local support needed to access medical care and housing. Our immigration team handles passes, permanent residence, Alien ID, appeals and KRA PIN registration.", image: "1436491865332-7a61a109cc05" },
-      { slug: "benefits-remuneration", title: "Benefits & Remuneration", summary: "Salary surveys and benchmarking that keep you competitive.", body: "We conduct salary and benefits surveys and benchmarking exercises to ensure your packages remain competitive in your industry — helping you attract and retain the right talent.", image: "1611974789855-9c2a0a7236a3" },
-      { slug: "hr-documentation", title: "HR Documentation & Filing", summary: "Complete employee files, contracts and up-to-date policies.", body: "We review HR documentation and filing systems, set up employee files, and ensure every employee has a job contract and job description, and that all necessary HR policies are in place and current.", image: "1450101499163-c8848c66ca85" },
-      { slug: "training-development", title: "Training & Skills Development", summary: "Capability building across every HR discipline.", body: "We design and deliver training and skills development on all HR aspects of an organisation — for leaders, managers and HR teams alike.", image: "1552664730-d307ca884978" },
-      { slug: "regulatory-compliance", title: "Regulatory Compliance", summary: "Compliance audits against Kenyan employment law.", body: "We conduct compliance audits and support your business to be fully compliant with all relevant regulations, such as the Employment Act, employment policies and the Work Injury Benefits (Workers' Compensation) Act.", image: "1589829545856-d10d557cf95f" },
-      { slug: "performance-management", title: "Performance Management", summary: "Programmes that turn goals into measurable results.", body: "We work with businesses to design and embed effective performance management programmes — clear objectives, fair appraisals and meaningful development conversations.", image: "1542744173-8e7e53415bb0" },
-      { slug: "hr-audits", title: "HR Audits", summary: "A full audit of your HR files and processes.", body: "We perform a full audit of all your Human Resources files and processes, then support you to establish and implement corrective actions.", image: "1454165804606-c3d57bc86b40" },
-      { slug: "labour-relations-mediation", title: "Labour Relations & Mediation", summary: "Mediation and conciliation for workplace disputes.", body: "We assist management and employees with any labour-related questions or concerns, and provide mediation and conciliation services to resolve disputes fairly and quickly.", image: "1517048676732-d65bc937f952" },
+      { slug: "recruitment", title: "Recruitment", summary: "Hiring expatriates and locals at every level.", body: "We support organisations that recruit human capital — both expatriates and locals at all levels. From role definition and sourcing to screening, interviews and onboarding, we help you find people who fit your culture and deliver results.", image: "9487241" },
+      { slug: "payroll-management", title: "Payroll Management", summary: "Accurate, compliant payroll systems and computation.", body: "We identify your business needs and recommend improvements to payroll services and best practice, install payroll systems, and compute payments, deductions and tax information so your people are paid correctly and on time.", image: "9301295" },
+      { slug: "expatriate-management", title: "Expatriate & Immigration", summary: "Work permits, visas and relocation support in Kenya.", body: "We facilitate processing of work permits and visas and related support services — including airport pickup, hotel booking, and any local support needed to access medical care and housing. Our immigration team handles passes, permanent residence, Alien ID, appeals and KRA PIN registration.", image: "30688593" },
+      { slug: "benefits-remuneration", title: "Benefits & Remuneration", summary: "Salary surveys and benchmarking that keep you competitive.", body: "We conduct salary and benefits surveys and benchmarking exercises to ensure your packages remain competitive in your industry — helping you attract and retain the right talent.", image: "9301257" },
+      { slug: "hr-documentation", title: "HR Documentation & Filing", summary: "Complete employee files, contracts and up-to-date policies.", body: "We review HR documentation and filing systems, set up employee files, and ensure every employee has a job contract and job description, and that all necessary HR policies are in place and current.", image: "5668845" },
+      { slug: "training-development", title: "Training & Skills Development", summary: "Capability building across every HR discipline.", body: "We design and deliver training and skills development on all HR aspects of an organisation — for leaders, managers and HR teams alike.", image: "9301256" },
+      { slug: "regulatory-compliance", title: "Regulatory Compliance", summary: "Compliance audits against Kenyan employment law.", body: "We conduct compliance audits and support your business to be fully compliant with all relevant regulations, such as the Employment Act, employment policies and the Work Injury Benefits (Workers' Compensation) Act.", image: "9301316" },
+      { slug: "performance-management", title: "Performance Management", summary: "Programmes that turn goals into measurable results.", body: "We work with businesses to design and embed effective performance management programmes — clear objectives, fair appraisals and meaningful development conversations.", image: "7446594" },
+      { slug: "hr-audits", title: "HR Audits", summary: "A full audit of your HR files and processes.", body: "We perform a full audit of all your Human Resources files and processes, then support you to establish and implement corrective actions.", image: "9301288" },
+      { slug: "labour-relations-mediation", title: "Labour Relations & Mediation", summary: "Mediation and conciliation for workplace disputes.", body: "We assist management and employees with any labour-related questions or concerns, and provide mediation and conciliation services to resolve disputes fairly and quickly.", image: "9301291" },
     ],
   },
   team: {
@@ -103,7 +109,7 @@ export const defaultContent = {
   contact: {
     headline: "Let's talk about your people.",
     intro: "Tell us a little about your organisation and what you need. A consultant will reply within one business day.",
-    image: "1497366216548-37526070297c",
+    image: "9301248",
   },
 };
 

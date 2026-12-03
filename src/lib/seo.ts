@@ -1,3 +1,4 @@
+import { photoUrl } from "@/lib/images";
 // Shared head() builder: title, description, Open Graph, Twitter and a self-referencing canonical.
 export function pageHead(opts: { title: string; description: string; path: string; image?: string; type?: string }) {
   const meta: Array<Record<string, string>> = [
@@ -21,5 +22,4 @@ export function jsonLd(data: unknown) {
   return { type: "application/ld+json", children: JSON.stringify(data) };
 }
 
-export const shareImage = (id: string) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&h=630&q=75`;
+export const shareImage = (id: string) => photoUrl(id, 1200, 630);

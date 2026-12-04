@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
-import logo from "@/assets/jaysur-logo-transparent.png.asset.json";
+const logo = { url: "/logos/jaysur-logo-transparent.png" };
 import { Button } from "@/components/ui/button";
 import { useContent } from "@/lib/content";
 
@@ -86,7 +86,7 @@ export function Header() {
               </AnimatePresence>
             </div>
           ))}
-          <Link to="/faq" className="px-4 py-3 text-sm font-medium hover:text-ember" activeProps={{ className: "text-ember" }}>FAQ</Link>
+          <Link to="/careers" className="px-4 py-3 text-sm font-medium hover:text-ember" activeProps={{ className: "text-ember" }}>Careers</Link>
           <Link to="/contact" className="px-4 py-3 text-sm font-medium hover:text-ember" activeProps={{ className: "text-ember" }}>Contact</Link>
         </nav>
 
@@ -132,7 +132,7 @@ export function Header() {
                   </div>
                 </details>
               ))}
-              <Link to="/faq" onClick={() => setMobile(false)} className="block border-b border-ink-foreground/15 py-4 font-display text-3xl">FAQ</Link>
+              <Link to="/careers" onClick={() => setMobile(false)} className="block border-b border-ink-foreground/15 py-4 font-display text-3xl">Careers</Link>
               <Link to="/contact" onClick={() => setMobile(false)} className="block border-b border-ink-foreground/15 py-4 font-display text-3xl">Contact</Link>
               <Button asChild variant="accent" size="lg" className="mt-10 w-full">
                 <Link to="/contact" onClick={() => setMobile(false)}>{c.home.primaryCta}</Link>

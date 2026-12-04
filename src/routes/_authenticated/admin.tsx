@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ExternalLink, LogOut, Plus, Trash2, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
-import logo from "@/assets/jaysur-logo.jpg.asset.json";
+const logo = { url: "/logos/jaysur-logo.jpg" };
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 const labels: Record<ContentKey, string> = {
   site: "Company details", home: "Home page", about: "About page", services: "Services",
-  team: "Team", clients: "Clients page", faq: "FAQ", contact: "Contact page",
+  team: "Team", clients: "Clients page", careers: "Careers", faq: "FAQ", contact: "Contact page",
 };
 
 function humanize(k: string) {

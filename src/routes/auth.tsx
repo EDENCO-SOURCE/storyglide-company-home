@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
-import logo from "@/assets/jaysur-logo.jpg.asset.json";
+const logo = { url: "/logos/jaysur-logo.jpg" };
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 

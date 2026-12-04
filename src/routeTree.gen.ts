@@ -18,6 +18,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as CareersIndexRouteImport } from './routes/careers.index'
+import { Route as CareersSlugRouteImport } from './routes/careers.$slug'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 
@@ -65,6 +67,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const CareersIndexRoute = CareersIndexRouteImport.update({
+  id: '/careers/',
+  path: '/careers/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareersSlugRoute = CareersSlugRouteImport.update({
+  id: '/careers/$slug',
+  path: '/careers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
@@ -85,7 +97,9 @@ export interface FileRoutesByFullPath {
   '/faq': typeof FaqRoute
   '/team': typeof TeamRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/careers/$slug': typeof CareersSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/careers/': typeof CareersIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -97,7 +111,9 @@ export interface FileRoutesByTo {
   '/faq': typeof FaqRoute
   '/team': typeof TeamRoute
   '/admin': typeof AuthenticatedAdminRoute
+  '/careers/$slug': typeof CareersSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/careers': typeof CareersIndexRoute
   '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
@@ -111,7 +127,9 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/team': typeof TeamRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/careers/$slug': typeof CareersSlugRoute
   '/services/$slug': typeof ServicesSlugRoute
+  '/careers/': typeof CareersIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -125,7 +143,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/team'
     | '/admin'
+    | '/careers/$slug'
     | '/services/$slug'
+    | '/careers/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -137,7 +157,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/team'
     | '/admin'
+    | '/careers/$slug'
     | '/services/$slug'
+    | '/careers'
     | '/services'
   id:
     | '__root__'
@@ -150,7 +172,9 @@ export interface FileRouteTypes {
     | '/faq'
     | '/team'
     | '/_authenticated/admin'
+    | '/careers/$slug'
     | '/services/$slug'
+    | '/careers/'
     | '/services/'
   fileRoutesById: FileRoutesById
 }
@@ -163,7 +187,9 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
   TeamRoute: typeof TeamRoute
+  CareersSlugRoute: typeof CareersSlugRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
+  CareersIndexRoute: typeof CareersIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
 }
 
@@ -232,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/careers/': {
+      id: '/careers/'
+      path: '/careers'
+      fullPath: '/careers/'
+      preLoaderRoute: typeof CareersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/careers/$slug': {
+      id: '/careers/$slug'
+      path: '/careers/$slug'
+      fullPath: '/careers/$slug'
+      preLoaderRoute: typeof CareersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -269,7 +309,9 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
   TeamRoute: TeamRoute,
+  CareersSlugRoute: CareersSlugRoute,
   ServicesSlugRoute: ServicesSlugRoute,
+  CareersIndexRoute: CareersIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
 }
 export const routeTree = rootRouteImport

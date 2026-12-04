@@ -14,7 +14,7 @@ export function Footer() {
               <li><Link to="/about" className="hover:text-accent">About us</Link></li>
               <li><Link to="/team" className="hover:text-accent">Our team</Link></li>
               <li><Link to="/clients" className="hover:text-accent">Clients</Link></li>
-              <li><Link to="/faq" className="hover:text-accent">FAQ</Link></li>
+              <li><Link to="/careers" className="hover:text-accent">Careers</Link></li>
             </ul>
           </div>
           <div className="md:col-span-2">

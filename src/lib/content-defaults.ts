@@ -94,6 +94,19 @@ export const defaultContent = {
     headline: "Trusted by growing businesses across Kenya.",
     intro: "From real estate and security to finance, energy and hospitality — organisations rely on JaySur to get their people right.",
   },
+  careers: {
+    headline: "Jobs in Kenya and East Africa.",
+    intro: "Open roles we are recruiting for on behalf of our clients and for JaySur itself. Find a position that fits and apply in a few minutes.",
+    image: "9301256",
+    jobs: [
+      { slug: "hr-officer-nairobi", title: "Human Resource Officer", company: "Client: Real estate developer", location: "Nairobi", type: "Full Time", category: "Human Resources", posted: "2026-11-28", summary: "Run day-to-day HR operations for a growing team of 120 staff.", responsibilities: ["Manage recruitment, onboarding and employee records", "Prepare monthly payroll inputs and statutory returns", "Advise managers on the Employment Act and company policy"], requirements: ["Degree in HR or a related field; CHRP-K", "3+ years in a generalist HR role", "Member of IHRM in good standing"] },
+      { slug: "payroll-accountant-nairobi", title: "Payroll Accountant", company: "JaySur Cognitive Management", location: "Nairobi", type: "Full Time", category: "Finance & Accounting", posted: "2026-11-25", summary: "Compute and reconcile payroll for several client organisations.", responsibilities: ["Process payroll, PAYE, NSSF, SHIF and housing levy", "Reconcile payroll to the general ledger", "Respond to employee payslip queries"], requirements: ["CPA-K or equivalent", "2+ years of payroll experience", "Strong command of Excel and a payroll system"] },
+      { slug: "immigration-assistant-nairobi", title: "Immigration Assistant", company: "JaySur Cognitive Management", location: "Nairobi", type: "Full Time", category: "Immigration", posted: "2026-11-20", summary: "Support work permit, pass and visa applications for expatriate clients.", responsibilities: ["Prepare and track work permit and pass applications", "Liaise with the Department of Immigration", "Keep accurate client files and renewal calendars"], requirements: ["Diploma or degree in a relevant field", "1+ year in immigration processing", "Excellent attention to detail"] },
+      { slug: "sales-executive-mombasa", title: "Sales Executive", company: "Client: Energy company", location: "Mombasa", type: "Full Time", category: "Sales & Marketing", posted: "2026-11-18", summary: "Grow commercial accounts across the coast region.", responsibilities: ["Prospect and win new commercial customers", "Manage a pipeline and meet monthly targets", "Report on market activity and competitors"], requirements: ["Degree in business or marketing", "3+ years in B2B sales", "Valid driving licence"] },
+      { slug: "security-supervisor-kisumu", title: "Security Supervisor", company: "Client: Security services firm", location: "Kisumu", type: "Contract", category: "Operations", posted: "2026-11-12", summary: "Lead guard teams across client sites in Kisumu.", responsibilities: ["Schedule and supervise guard shifts", "Conduct site inspections and incident reports", "Train new guards on standard procedures"], requirements: ["Certificate in security management", "5+ years in security, 2 as a supervisor", "Good conduct certificate"] },
+      { slug: "hr-intern-nairobi", title: "HR Intern", company: "JaySur Cognitive Management", location: "Nairobi", type: "Internship", category: "Human Resources", posted: "2026-11-10", summary: "A six-month placement across recruitment, payroll and compliance.", responsibilities: ["Screen CVs and schedule interviews", "Update employee files and HR trackers", "Support HR audit fieldwork"], requirements: ["Recent graduate in HR or a related field", "Strong written and spoken English", "Eager to learn"] },
+    ],
+  },
   faq: {
     headline: "Answers to common HR questions.",
     items: [

@@ -7,7 +7,7 @@ import { useContent } from "@/lib/content";
 import { defaultContent } from "@/lib/content-defaults";
 import { jsonLd, pageHead, shareImage } from "@/lib/seo";
 
-type Search = { q?: string; location?: string; category?: string; type?: string };
+type Search = { q?: string | undefined; location?: string | undefined; category?: string | undefined; type?: string | undefined };
 
 export const Route = createFileRoute("/careers/")({
   validateSearch: (s: Record<string, unknown>): Search => ({

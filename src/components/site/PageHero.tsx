@@ -16,9 +16,9 @@ export function PageHero({ eyebrow, title, intro, image }: { eyebrow: string; ti
         )}
       </div>
       {image && (
-        <div className="mx-auto max-w-5xl px-5 pb-12 lg:px-8">
+        <div className="w-full pb-12">
           <div className="h-[clamp(210px,32vw,360px)] overflow-hidden">
-            <img src={photoUrl(image, 1600)} srcSet={photoSrcSet(image)} sizes="(min-width: 1280px) 960px, 100vw" alt="" fetchPriority="high" className="h-full w-full object-cover" />
+            <img src={photoUrl(image, 2560)} srcSet={photoSrcSet(image)} sizes="100vw" alt="" fetchPriority="high" className="h-full w-full object-cover" />
           </div>
         </div>
       )}

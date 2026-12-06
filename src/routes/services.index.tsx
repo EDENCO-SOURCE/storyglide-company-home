@@ -45,11 +45,14 @@ function Services() {
           {s.items.map((it, i) => (
             <li key={it.slug} className="min-w-0">
               <FadeContent y={12} delay={i * 0.04} className="h-full">
-                <Link to="/services/$slug" params={{ slug: it.slug }} className="group flex h-full min-h-72 flex-col bg-background p-7 transition-colors duration-300 hover:bg-ink hover:text-ink-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-4px] lg:p-8">
-                  <span className="font-display text-6xl font-semibold leading-none text-ember transition-colors group-hover:text-accent">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="mt-12 break-words text-3xl font-semibold uppercase leading-[1.05]">{it.title}</h2>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{it.summary}</p>
-                  <ArrowUpRight aria-hidden="true" className="mt-auto size-5 self-end pt-1 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
+                <Link to="/services/$slug" params={{ slug: it.slug }} className="group relative isolate flex h-full min-h-72 flex-col overflow-hidden bg-background p-7 transition-colors duration-300 hover:text-ink-foreground focus-visible:text-ink-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-4px] lg:p-8">
+                  <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100 group-focus-visible:scale-y-100" />
+                  <div className="relative z-10 flex flex-1 flex-col">
+                    <span className="font-display text-6xl font-semibold leading-none text-ember transition-colors group-hover:text-accent group-focus-visible:text-accent">{String(i + 1).padStart(2, "0")}</span>
+                    <h2 className="mt-12 break-words text-3xl font-semibold uppercase leading-[1.05]">{it.title}</h2>
+                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-ink-foreground/70 group-focus-visible:text-ink-foreground/70">{it.summary}</p>
+                    <ArrowUpRight aria-hidden="true" className="mt-auto size-5 self-end pt-1 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent group-focus-visible:text-accent" />
+                  </div>
                 </Link>
               </FadeContent>
             </li>

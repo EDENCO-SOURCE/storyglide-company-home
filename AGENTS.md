@@ -36,7 +36,7 @@ use the editor.
 - No images on Lovable asset storage (owner request): brand/client logos live as plain files in `public/logos/`.
 - FAQ was replaced by Careers (`/careers`, jobs in the CMS `careers` section); `/faq` 301-redirects there. Applications are saved as contact messages tagged "Job application: …".
 - The home hero uses a hot-linked Pexels background video (`home.heroVideo`, editable in the CMS) with the hero image as poster and reduced-motion fallback; never store video files in the project.
-- Design: sharp corners everywhere (`--radius: 0`), no gradients, Fraunces + Manrope, ink/ivory/saffron tokens.
+- Typography uses shared display and body font tokens; change both centrally to keep every page consistent.
 - Animations are React Bits-style components in `src/components/reactbits/` built on `motion`; they respect reduced motion.
 - Every public page sets head() via `pageHead()` and JSON-LD where relevant; keep `public/sitemap.xml` and `public/llms.txt` in sync when adding pages.
 - CMS image uploads go to the private `site-images` storage bucket (public buckets are blocked by workspace policy); fields store a 10-year signed URL; only admins have SELECT on the bucket (visitors rely on the signed links). Why: owner wanted upload instead of pasting links.

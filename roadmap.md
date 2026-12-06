@@ -2,3 +2,4 @@
 - [x] Logo blends with hero video; photos of Black professionals; Korn Ferry-style photo sections
 - [x] Move all images off Lovable storage (logos → project files) and delete the stored copies
 - [x] Replace FAQ with Careers: job list (qsourcing.com/jobs style) + job detail with apply form
+- [x] Simplify the services listing, remove popup images, and simplify site-wide typography

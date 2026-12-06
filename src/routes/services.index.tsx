@@ -1,11 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { FadeContent } from "@/components/reactbits/FadeContent";
-import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { useContent } from "@/lib/content";
 import { defaultContent } from "@/lib/content-defaults";
-import { photoUrl } from "@/lib/images";
 import { jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
@@ -35,25 +33,26 @@ function Services() {
   const s = useContent().services;
   return (
     <>
-      <PageHero eyebrow="Services" title={s.headline} intro={s.intro} />
-      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+      <section className="border-b border-border">
+        <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
+          <p className="eyebrow text-ember">Our services</p>
+          <h1 className="mt-5 max-w-3xl text-4xl leading-tight md:text-5xl">{s.headline}</h1>
+          <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{s.intro}</p>
+        </div>
+      </section>
+      <section aria-label="HR consulting services" className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-16">
         <ul className="divide-y divide-border border-y border-border">
           {s.items.map((it, i) => (
-            <FadeContent key={it.slug} y={20}>
-              <li>
-                <Link to="/services/$slug" params={{ slug: it.slug }} className="group relative grid items-center gap-6 py-10 md:grid-cols-12">
-                  <span className="font-display text-xl text-muted-foreground md:col-span-1">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="text-3xl transition-all duration-500 group-hover:translate-x-3 group-hover:text-ember md:col-span-5 md:text-5xl">{it.title}</h2>
-                  <p className="text-muted-foreground md:col-span-4">{it.summary}</p>
-                  <span className="hidden justify-self-end md:col-span-2 md:block">
-                    <span className="grid size-14 place-items-center border border-foreground transition-colors duration-300 group-hover:bg-foreground group-hover:text-background">
-                      <ArrowUpRight className="size-5" />
-                    </span>
-                  </span>
-                  <img src={photoUrl(it.image, 640)} alt="" loading="lazy" className="pointer-events-none absolute right-40 top-1/2 hidden h-44 w-64 -translate-y-1/2 rotate-3 object-cover opacity-0 transition duration-500 group-hover:rotate-0 group-hover:opacity-100 lg:block" />
+            <li key={it.slug}>
+              <FadeContent y={12}>
+                <Link to="/services/$slug" params={{ slug: it.slug }} className="group grid grid-cols-[2rem_minmax(0,1fr)_1.5rem] items-start gap-x-4 gap-y-3 py-8 transition-colors hover:text-ember focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)_1.5rem] md:items-center md:gap-x-8 md:py-10">
+                  <span className="pt-1 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="text-2xl leading-snug md:text-3xl">{it.title}</h2>
+                  <p className="col-start-2 row-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-3 md:row-start-1 md:text-base">{it.summary}</p>
+                  <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 mt-1 size-5 md:col-start-4 md:mt-0" />
                 </Link>
-              </li>
-            </FadeContent>
+              </FadeContent>
+            </li>
           ))}
         </ul>
       </section>

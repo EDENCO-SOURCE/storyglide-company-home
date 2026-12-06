@@ -4,3 +4,4 @@
 - [x] Replace FAQ with Careers: job list (qsourcing.com/jobs style) + job detail with apply form
 - [x] Simplify the services listing, remove popup images, and simplify site-wide typography
 - [x] Refine typography, correct service-detail text arrangement, and remove home statistics
+- [x] Redesign services as a numbered grid, elevate display typography, remove the home manifesto photo, and constrain large page-hero images

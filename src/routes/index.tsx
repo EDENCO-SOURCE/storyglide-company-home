@@ -78,28 +78,25 @@ function Home() {
         </div>
       </section>
 
-      {/* Manifesto */}
-      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-28 lg:grid-cols-12 lg:px-8">
-        <FadeContent className="lg:col-span-5">
-          <div className="aspect-[3/4] overflow-hidden">
-            <img src={photoUrl(h.manifestoImage, 1600)} srcSet={photoSrcSet(h.manifestoImage)} sizes="(min-width: 1024px) 40vw, 100vw" alt="A collaborative team at work" loading="lazy" className="h-full w-full object-cover" />
+      {/* Manifesto — concise editorial introduction, without a second image */}
+      <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-24">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-ember">Why JaySur</p>
+            <BlurText text={h.manifestoTitle} className="mt-6 text-5xl md:text-6xl" />
           </div>
-        </FadeContent>
-        <div className="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
-          <p className="eyebrow text-ember">Why JaySur</p>
-          <BlurText text={h.manifestoTitle} className="mt-6 text-5xl md:text-7xl" />
-          <FadeContent delay={0.2}>
-            <p className="mt-8 text-xl leading-relaxed text-muted-foreground">{h.manifesto}</p>
-            <ul className="mt-10 grid gap-px bg-border sm:grid-cols-2">
-              {c.about.values.map((v) => (
-                <li key={v.title} className="bg-background p-6">
-                  <p className="font-display text-2xl">{v.title}</p>
-                  <p className="mt-2 line-clamp-3 text-sm text-muted-foreground">{v.text}</p>
-                </li>
-              ))}
-            </ul>
+          <FadeContent delay={0.15} className="flex items-end lg:col-span-6 lg:col-start-7">
+            <p className="max-w-2xl text-xl leading-relaxed text-muted-foreground">{h.manifesto}</p>
           </FadeContent>
         </div>
+        <ul className="mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {c.about.values.map((v) => (
+            <li key={v.title} className="bg-background p-6">
+              <p className="font-display text-3xl">{v.title}</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.text}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Services carousel */}

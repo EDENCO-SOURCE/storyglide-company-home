@@ -35,21 +35,21 @@ function Services() {
     <>
       <section className="border-b border-border">
         <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8 lg:py-20">
-          <p className="eyebrow text-ember">Our services</p>
-          <h1 className="mt-5 max-w-3xl text-4xl leading-tight md:text-5xl">{s.headline}</h1>
-          <p className="mt-6 max-w-2xl leading-relaxed text-muted-foreground">{s.intro}</p>
+          <p className="eyebrow flex items-center gap-3 text-ember"><span className="h-px w-10 bg-ember" /> Our services</p>
+          <h1 className="mt-6 max-w-4xl text-5xl leading-[1.02] md:text-6xl">{s.headline}</h1>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">{s.intro}</p>
         </div>
       </section>
-      <section aria-label="HR consulting services" className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-16">
-        <ul className="divide-y divide-border border-y border-border">
+      <section aria-label="HR consulting services" className="mx-auto max-w-7xl px-5 py-12 lg:px-8 lg:py-20">
+        <ul className="grid gap-px border border-border bg-border sm:grid-cols-2 xl:grid-cols-5">
           {s.items.map((it, i) => (
-            <li key={it.slug}>
-              <FadeContent y={12}>
-                <Link to="/services/$slug" params={{ slug: it.slug }} className="group grid grid-cols-[2rem_minmax(0,1fr)_1.5rem] items-start gap-x-4 gap-y-3 py-8 transition-colors hover:text-ember focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-4 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1fr)_1.5rem] md:items-center md:gap-x-8 md:py-10">
-                  <span className="pt-1 text-sm text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-                  <h2 className="text-2xl leading-snug md:text-3xl">{it.title}</h2>
-                  <p className="col-start-2 row-start-2 text-sm leading-relaxed text-muted-foreground md:col-start-3 md:row-start-1 md:text-base">{it.summary}</p>
-                  <ArrowUpRight aria-hidden="true" className="col-start-3 row-start-1 mt-1 size-5 md:col-start-4 md:mt-0" />
+            <li key={it.slug} className="min-w-0">
+              <FadeContent y={12} delay={i * 0.04} className="h-full">
+                <Link to="/services/$slug" params={{ slug: it.slug }} className="group flex h-full min-h-72 flex-col bg-background p-7 transition-colors duration-300 hover:bg-ink hover:text-ink-foreground focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-[-4px] lg:p-8">
+                  <span className="font-display text-6xl font-semibold leading-none text-ember transition-colors group-hover:text-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <h2 className="mt-12 break-words text-3xl font-semibold uppercase leading-[1.05]">{it.title}</h2>
+                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground transition-colors group-hover:text-ink-foreground/70">{it.summary}</p>
+                  <ArrowUpRight aria-hidden="true" className="mt-auto size-5 self-end pt-1 text-muted-foreground transition-all group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-accent" />
                 </Link>
               </FadeContent>
             </li>

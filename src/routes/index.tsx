@@ -4,7 +4,6 @@ import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { BlurText } from "@/components/reactbits/BlurText";
-import { CountUp } from "@/components/reactbits/CountUp";
 import { FadeContent } from "@/components/reactbits/FadeContent";
 import { LogoLoop } from "@/components/reactbits/LogoLoop";
 import { ServiceCarousel } from "@/components/reactbits/Carousel";
@@ -63,7 +62,7 @@ function Home() {
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="eyebrow flex items-center gap-3 text-accent">
               <span className="h-px w-10 bg-accent" /> {h.eyebrow}
             </motion.p>
-            <BlurText as="h1" text={h.headline} delay={0.08} className="mt-8 text-[clamp(2.9rem,7vw,6.4rem)] leading-[0.98]" />
+            <BlurText as="h1" text={h.headline} delay={0.08} className="mt-8 text-4xl leading-[1.15] sm:text-5xl lg:text-7xl" />
             <FadeContent delay={0.6}>
               <p className="mt-10 max-w-xl text-lg leading-relaxed text-ink-foreground/80">{h.intro}</p>
               <div className="mt-10 flex flex-wrap gap-3">
@@ -77,22 +76,6 @@ function Home() {
             <p className="mt-2 max-w-xs font-display text-xl leading-snug">{c.site.slogan}</p>
           </FadeContent>
         </div>
-      </section>
-
-      {/* Stats */}
-      <section className="border-y border-border">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 px-5 lg:grid-cols-4 lg:px-8">
-          {h.stats.map((s, i) => (
-            <div key={s.label} className={`py-12 ${i > 0 ? "lg:border-l" : ""} ${i % 2 ? "border-l pl-6" : ""} border-border lg:pl-8`}>
-              <dt className="sr-only">{s.label}</dt>
-              <dd className="font-display text-6xl md:text-7xl">
-                <CountUp to={Number(s.value) || 0} />
-                <span className="text-ember">{s.suffix}</span>
-              </dd>
-              <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-            </div>
-          ))}
-        </dl>
       </section>
 
       {/* Manifesto */}

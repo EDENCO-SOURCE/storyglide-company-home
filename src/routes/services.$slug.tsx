@@ -70,7 +70,7 @@ function ServicePage() {
   const idx = items.findIndex((s) => s.slug === slug);
   const s = items[idx];
   if (!s) return null;
-  const next = items[(idx + 1) % items.length]!;
+  const next = items[(idx + 1) % items.length];
   return (
     <>
       <nav aria-label="Breadcrumb" className="mx-auto max-w-7xl px-5 pt-10 lg:px-8">
@@ -80,26 +80,26 @@ function ServicePage() {
       <section className="mx-auto grid max-w-7xl gap-16 px-5 py-20 lg:grid-cols-12 lg:px-8">
         <FadeContent className="lg:col-span-7">
           <h2 className="text-3xl">What we do</h2>
-          <p className="mt-6 text-xl leading-relaxed text-muted-foreground first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:text-foreground">{s.body}</p>
+          <p className="mt-5 max-w-prose text-lg leading-[1.8] text-muted-foreground">{s.body}</p>
         </FadeContent>
         <FadeContent delay={0.15} className="lg:col-span-4 lg:col-start-9">
           <aside className="border-t-2 border-accent bg-secondary p-8">
             <p className="eyebrow text-ember">Talk to a consultant</p>
-            <p className="mt-4 font-display text-2xl">Need help with {s.title.toLowerCase()}?</p>
+            <p className="mt-4 text-xl font-medium leading-relaxed">Need help with {s.title.toLowerCase()}?</p>
             <p className="mt-3 text-sm text-muted-foreground">{c.site.email}<br />{c.site.phone}</p>
             <Button asChild className="mt-8 w-full"><Link to="/contact">{c.home.primaryCta}</Link></Button>
           </aside>
         </FadeContent>
       </section>
-      <Link to="/services/$slug" params={{ slug: next.slug }} className="group block border-t border-border">
+      {next && <Link to="/services/$slug" params={{ slug: next.slug }} className="group block border-t border-border">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-16 lg:px-8">
-          <div>
+          <div className="min-w-0">
             <p className="eyebrow text-muted-foreground">Next service</p>
-            <p className="mt-3 font-display text-4xl transition-colors group-hover:text-ember md:text-6xl">{next.title}</p>
+            <p className="mt-3 break-words text-2xl font-medium leading-snug transition-colors group-hover:text-ember md:text-4xl">{next.title}</p>
           </div>
           <ArrowUpRight className="size-10 shrink-0 transition group-hover:rotate-45" />
         </div>
-      </Link>
+      </Link>}
       <CtaBand />
     </>
   );
